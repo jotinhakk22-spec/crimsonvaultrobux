@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrimsonVault — Robux Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Bebas+Neue&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cr:#E8002D;--cr2:#ff1a40;--cr3:#ff5570;--cr4:rgba(232,0,45,0.12);
+  --gd:#FFD700;--gd2:#FFA500;--gd3:#ffe066;
+  --bg:#06060e;--bg2:#0b0b18;--bg3:#10101f;--bg4:#15152a;
+  --card:#0f0f1e;--card2:#141428;
+  --tx:#eeeeff;--tx2:#a0a0c0;--tx3:#5a5a7a;
+  --border:rgba(232,0,45,0.14);--borderl:rgba(255,255,255,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--tx);font-family:'Nunito',sans-serif;overflow-x:hidden;}
+::selection{background:rgba(232,0,45,0.35);color:#fff;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--cr),var(--gd));border-radius:4px;}
+
+/* NOISE OVERLAY */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.5;
+}
+
+canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 2.5rem;
+  transition:all .4s;
+}
+nav.solid{
+  background:rgba(6,6,14,0.92);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{
+  position:relative;width:42px;height:42px;
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-mark svg{width:100%;height:100%;}
+.logo-text{display:flex;flex-direction:column;line-height:1;}
+.logo-text .top{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:.12em;color:var(--tx);line-height:1;}
+.logo-text .bot{font-family:'Orbitron',monospace;font-size:8px;letter-spacing:.25em;color:var(--cr3);text-transform:uppercase;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  font-size:13px;font-weight:700;color:var(--tx2);text-decoration:none;
+  letter-spacing:.06em;text-transform:uppercase;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--cr);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.nav-links a:hover{color:var(--tx);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-cta{
+  font-family:'Orbitron',monospace;font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--tx);text-decoration:none;
+  padding:10px 24px;border-radius:6px;
+  background:linear-gradient(135deg,var(--cr),#8a0018);
+  border:1px solid rgba(255,80,80,0.3);
+  box-shadow:0 0 20px rgba(232,0,45,0.35),inset 0 1px 0 rgba(255,255,255,0.1);
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.nav-cta::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);transition:left .5s;}
+.nav-cta:hover{box-shadow:0 0 35px rgba(232,0,45,0.55),inset 0 1px 0 rgba(255,255,255,0.15);transform:translateY(-1px);}
+.nav-cta:hover::before{left:100%;}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:8rem 2rem 5rem;
+  position:relative;overflow:hidden;
+}
+/* grid lines */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(232,0,45,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(232,0,45,0.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);
+}
+.hero-radial{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(232,0,45,0.1) 0%,transparent 65%);
+  animation:breathe 5s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.6;transform:scale(1);}50%{opacity:1;transform:scale(1.05);}}
+
+/* orbits */
+.orbit{position:absolute;top:50%;left:50%;border-radius:50%;border:1px solid;transform:translate(-50%,-50%);}
+.orbit1{width:420px;height:420px;border-color:rgba(232,0,45,0.08);animation:orb 25s linear infinite;}
+.orbit2{width:640px;height:640px;border-color:rgba(232,0,45,0.05);animation:orb 40s linear infinite reverse;}
+.orbit3{width:860px;height:860px;border-color:rgba(255,215,0,0.04);animation:orb 60s linear infinite;}
+.orbit::before{content:'';position:absolute;width:8px;height:8px;border-radius:50%;top:-4px;left:50%;transform:translateX(-50%);animation:dotglow 2s ease-in-out infinite;}
+.orbit1::before{background:var(--cr);box-shadow:0 0 12px var(--cr),0 0 24px var(--cr);}
+.orbit2::before{background:var(--cr3);box-shadow:0 0 8px var(--cr3);}
+.orbit3::before{background:var(--gd);box-shadow:0 0 8px var(--gd);top:-4px;left:30%;}
+@keyframes orb{to{transform:translate(-50%,-50%) rotate(360deg);}}
+@keyframes dotglow{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* VAULT LOGO big */
+.vault-icon{
+  width:160px;height:160px;margin:0 auto 2rem;
+  position:relative;z-index:2;
+  animation:vaultFloat 5s ease-in-out infinite;
+  filter:drop-shadow(0 0 40px rgba(232,0,45,0.7)) drop-shadow(0 0 80px rgba(232,0,45,0.3));
+}
+@keyframes vaultFloat{
+  0%,100%{transform:translateY(0) rotate(0deg);}
+  30%{transform:translateY(-16px) rotate(1.5deg);}
+  70%{transform:translateY(-8px) rotate(-1deg);}
+}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(232,0,45,0.07);
+  border:1px solid rgba(232,0,45,0.2);
+  border-radius:4px;padding:6px 18px;
+  margin-bottom:1.75rem;position:relative;z-index:2;
+  animation:fadeUp .8s ease both;
+}
+.eyebrow-dot{width:6px;height:6px;background:var(--cr);border-radius:50%;animation:pulse 1.5s ease-in-out infinite;}
+.eyebrow-text{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--cr3);text-transform:uppercase;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,0,45,.6);}70%{box-shadow:0 0 0 6px rgba(232,0,45,0);}}
+
+.hero-title{
+  font-family:'Bebas Neue',cursive;
+  font-size:clamp(4rem,10vw,9rem);
+  line-height:.95;letter-spacing:.04em;
+  margin-bottom:1.5rem;
+  position:relative;z-index:2;
+  animation:fadeUp .8s .1s ease both;
+}
+.hero-title .line1{display:block;color:var(--tx);opacity:.9;}
+.hero-title .line2{
+  display:block;
+  background:linear-gradient(90deg,var(--cr),var(--cr2),var(--gd),var(--cr2),var(--cr));
+  background-size:300% 100%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:gradMove 4s linear infinite;
+}
+.hero-title .line3{display:block;color:var(--tx);opacity:.5;font-size:.55em;letter-spacing:.2em;}
+@keyframes gradMove{0%{background-position:0% 50%;}100%{background-position:300% 50%;}}
+
+.hero-sub{
+  font-size:17px;color:var(--tx2);max-width:520px;
+  margin:0 auto 2.75rem;line-height:1.75;font-weight:600;
+  position:relative;z-index:2;
+  animation:fadeUp .8s .2s ease both;
+}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:2;animation:fadeUp .8s .3s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+.btn-main{
+  font-family:'Orbitron',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:#fff;text-decoration:none;padding:15px 36px;border-radius:6px;
+  background:linear-gradient(135deg,var(--cr),#900018);
+  border:1px solid rgba(255,80,80,0.3);
+  box-shadow:0 8px 32px rgba(232,0,45,0.45),inset 0 1px 0 rgba(255,255,255,0.1);
+  display:inline-flex;align-items:center;gap:12px;
+  transition:all .35s;position:relative;overflow:hidden;
+}
+.btn-main::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);opacity:0;transition:opacity .3s;}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 14px 45px rgba(232,0,45,0.6),inset 0 1px 0 rgba(255,255,255,0.15);}
+.btn-main:hover::before{opacity:1;}
+.btn-main svg{transition:transform .3s;}
+.btn-main:hover svg{transform:translateX(4px);}
+.btn-line{
+  font-family:'Orbitron',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--tx2);text-decoration:none;padding:15px 36px;border-radius:6px;
+  border:1px solid var(--borderl);
+  transition:all .3s;backdrop-filter:blur(8px);
+}
+.btn-line:hover{border-color:rgba(232,0,45,0.4);color:var(--tx);background:rgba(232,0,45,0.06);}
+
+/* TICKER */
+.ticker{
+  background:var(--bg2);border-top:1px solid var(--borderl);border-bottom:1px solid var(--borderl);
+  padding:.7rem 0;overflow:hidden;position:relative;z-index:2;
+}
+.ticker-inner{display:flex;gap:3rem;animation:tick 20s linear infinite;white-space:nowrap;width:max-content;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ticker-item{
+  font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:.12em;
+  color:var(--tx3);text-transform:uppercase;display:flex;align-items:center;gap:.75rem;
+}
+.ticker-item .sep{color:var(--cr);opacity:.5;}
+
+/* STATS */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-bottom:1px solid var(--borderl);
+  position:relative;z-index:2;background:var(--bg2);
+}
+.stat-cell{
+  padding:2.5rem 2rem;text-align:center;
+  border-right:1px solid var(--borderl);
+  position:relative;overflow:hidden;transition:background .3s;
+}
+.stat-cell:last-child{border:none;}
+.stat-cell::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cr),transparent);
+  transform:scaleX(0);transition:transform .4s;
+}
+.stat-cell:hover{background:rgba(232,0,45,0.03);}
+.stat-cell:hover::before{transform:scaleX(1);}
+.stat-n{
+  font-family:'Bebas Neue',cursive;font-size:3rem;letter-spacing:.04em;
+  background:linear-gradient(135deg,var(--tx),var(--tx2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;line-height:1;margin-bottom:.4rem;
+}
+.stat-n.red{background:linear-gradient(135deg,var(--cr),var(--cr3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-l{font-size:11px;color:var(--tx3);font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+
+/* TRUST PILLS */
+.trust{
+  display:flex;justify-content:center;align-items:center;gap:1rem;flex-wrap:wrap;
+  padding:1.75rem 2rem;background:var(--bg3);
+  border-bottom:1px solid var(--borderl);position:relative;z-index:2;
+}
+.tpill{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--borderl);
+  border-radius:4px;padding:7px 16px;
+  font-size:12px;font-weight:700;color:var(--tx2);
+  transition:all .25s;
+}
+.tpill:hover{border-color:rgba(232,0,45,0.3);color:var(--tx);background:rgba(232,0,45,0.05);}
+.tpill-dot{width:5px;height:5px;background:var(--cr);border-radius:50%;flex-shrink:0;animation:pulse 2s ease-in-out infinite;}
+
+/* ── SECTION ── */
+section{position:relative;z-index:2;padding:7rem 2rem;}
+.wrap{max-width:1140px;margin:0 auto;}
+.sec-eyebrow{
+  display:inline-block;font-family:'Orbitron',monospace;font-size:10px;font-weight:700;
+  letter-spacing:.2em;color:var(--cr3);text-transform:uppercase;
+  border-bottom:1px solid rgba(232,0,45,0.35);padding-bottom:6px;margin-bottom:1.25rem;
+}
+.sec-title{
+  font-family:'Bebas Neue',cursive;font-size:clamp(2.4rem,4vw,3.5rem);
+  letter-spacing:.05em;line-height:1;margin-bottom:.75rem;
+  background:linear-gradient(135deg,var(--tx),rgba(230,230,255,.55));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.sec-sub{font-size:15px;color:var(--tx2);font-weight:600;line-height:1.6;}
+
+/* ── PACKAGE CARDS ── */
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:1px;margin-top:4rem;border:1px solid var(--borderl);border-radius:16px;overflow:hidden;}
+.pkg-card{
+  background:var(--card);padding:2.25rem 2rem;
+  position:relative;overflow:hidden;
+  transition:background .3s;cursor:default;
+}
+.pkg-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(232,0,45,0.05) 0%,transparent 60%);
+  opacity:0;transition:opacity .35s;
+}
+.pkg-card:hover{background:var(--card2);}
+.pkg-card:hover::before{opacity:1;}
+
+/* scan line animation */
+.pkg-card::after{
+  content:'';position:absolute;top:-100%;left:0;right:0;height:60%;
+  background:linear-gradient(to bottom,transparent,rgba(232,0,45,0.03),transparent);
+  transition:top .6s ease;
+}
+.pkg-card:hover::after{top:100%;}
+
+.pkg-card.featured{background:linear-gradient(160deg,#150510 0%,#0f0f1e 100%);}
+.pkg-card.golden{background:linear-gradient(160deg,#15120a 0%,#0f0f1e 100%);}
+
+/* top accent line */
+.pkg-card .accent-line{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cr),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.pkg-card.featured .accent-line,.pkg-card:hover .accent-line{opacity:1;}
+.pkg-card.golden .accent-line{background:linear-gradient(90deg,transparent,var(--gd),transparent);opacity:.7;}
+.pkg-card.golden:hover .accent-line{opacity:1;}
+
+.pkg-label{
+  display:inline-block;
+  font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;padding:4px 12px;border-radius:3px;margin-bottom:1.5rem;
+}
+.pkg-label.l-red{background:rgba(232,0,45,0.15);color:var(--cr3);border:1px solid rgba(232,0,45,0.3);}
+.pkg-label.l-hot{background:var(--cr);color:#fff;box-shadow:0 0 14px rgba(232,0,45,0.4);}
+.pkg-label.l-gold{background:rgba(255,215,0,0.12);color:var(--gd);border:1px solid rgba(255,215,0,0.25);}
+.pkg-label.l-best{background:var(--gd);color:#111;box-shadow:0 0 14px rgba(255,215,0,0.3);}
+
+.coin-ring{
+  width:72px;height:72px;margin:0 0 1.25rem;
+  position:relative;display:inline-block;
+}
+.coin-ring svg{width:100%;height:100%;transition:transform .5s;}
+.pkg-card:hover .coin-ring svg{transform:rotate(15deg) scale(1.08);}
+
+.pkg-amount{
+  font-family:'Bebas Neue',cursive;font-size:3.8rem;letter-spacing:.03em;line-height:1;
+  display:flex;align-items:baseline;gap:8px;
+}
+.pkg-amount .unit{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--gd);margin-bottom:4px;display:block;align-self:flex-end;margin-left:2px;}
+.pkg-amount.gold-num{background:linear-gradient(135deg,var(--gd),var(--gd2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+.pkg-divider{border:none;border-top:1px solid var(--borderl);margin:1.25rem 0;}
+
+.price-area{margin-bottom:1.5rem;}
+.price-from{font-size:10px;color:var(--tx3);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+.price-main{
+  font-family:'Bebas Neue',cursive;font-size:2.8rem;letter-spacing:.03em;line-height:1;
+}
+.price-main .pcu{font-size:1.3rem;opacity:.5;}
+.price-save{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#4ade80;font-weight:800;}
+.price-gold{background:linear-gradient(135deg,var(--gd),var(--gd2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+.pkg-perks{list-style:none;margin-bottom:1.75rem;}
+.pkg-perks li{
+  font-size:13px;color:var(--tx2);font-weight:600;
+  padding:7px 0;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.pkg-perks li:last-child{border:none;}
+.perk-check{
+  width:18px;height:18px;border-radius:3px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:9px;
+  background:rgba(232,0,45,0.1);color:var(--cr3);
+  transition:background .2s;
+}
+.perk-check.gk{background:rgba(255,215,0,0.1);color:var(--gd);}
+.pkg-card:hover .perk-check{background:rgba(232,0,45,0.2);}
+.pkg-card:hover .perk-check.gk{background:rgba(255,215,0,0.2);}
+
+/* PURCHASE BUTTONS */
+.pbtn{
+  display:block;width:100%;padding:12px;border-radius:6px;
+  font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;
+}
+.pbtn::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,0.12);border-radius:50%;transform:translate(-50%,-50%);transition:width .5s,height .5s;}
+.pbtn:active::before{width:400px;height:400px;}
+.pbtn.red{background:linear-gradient(135deg,var(--cr),#8a0018);color:#fff;box-shadow:0 4px 20px rgba(232,0,45,0.3);}
+.pbtn.red:hover{box-shadow:0 8px 30px rgba(232,0,45,0.55);transform:translateY(-2px);}
+.pbtn.ghost{background:transparent;color:var(--tx2);border:1px solid var(--borderl);}
+.pbtn.ghost:hover{border-color:rgba(232,0,45,0.4);color:var(--tx);background:rgba(232,0,45,0.05);}
+.pbtn.gold{background:linear-gradient(135deg,var(--gd),var(--gd2));color:#111;box-shadow:0 4px 20px rgba(255,215,0,0.2);}
+.pbtn.gold:hover{box-shadow:0 8px 30px rgba(255,215,0,0.4);transform:translateY(-2px);}
+
+/* HOW IT WORKS */
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;margin-top:4rem;border:1px solid var(--borderl);border-radius:12px;overflow:hidden;}
+.how-card{
+  background:var(--card);padding:2.5rem 1.75rem;
+  position:relative;overflow:hidden;transition:background .3s;
+}
+.how-card:hover{background:var(--card2);}
+.how-num{
+  font-family:'Bebas Neue',cursive;font-size:5rem;
+  background:linear-gradient(135deg,rgba(232,0,45,0.2),rgba(232,0,45,0.04));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1;margin-bottom:.25rem;
+}
+.how-ico{font-size:2rem;display:block;margin-bottom:.9rem;transition:transform .3s;}
+.how-card:hover .how-ico{transform:scale(1.2) rotate(-5deg);}
+.how-card h3{font-family:'Bebas Neue',cursive;font-size:1.4rem;letter-spacing:.06em;margin-bottom:.5rem;color:var(--tx);}
+.how-card p{font-size:13px;color:var(--tx2);line-height:1.65;font-weight:600;}
+
+/* FEATURE GRID */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:4rem;}
+.feat-card{
+  background:var(--card);border:1px solid var(--borderl);border-radius:10px;
+  padding:1.5rem;position:relative;overflow:hidden;
+  transition:all .3s;
+}
+.feat-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cr);transform:scaleY(0);transition:transform .35s;transform-origin:bottom;}
+.feat-card:hover{border-color:rgba(232,0,45,0.2);transform:translateY(-4px);background:var(--card2);}
+.feat-card:hover::before{transform:scaleY(1);}
+.feat-ico{font-size:1.6rem;margin-bottom:.85rem;display:block;}
+.feat-card h4{font-size:14px;font-weight:800;margin-bottom:.35rem;color:var(--tx);}
+.feat-card p{font-size:12.5px;color:var(--tx2);line-height:1.6;font-weight:600;}
+
+/* REVIEWS */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1.5rem;margin-top:4rem;}
+.rev-card{
+  background:var(--card);border:1px solid var(--borderl);border-radius:12px;
+  padding:1.75rem;position:relative;overflow:hidden;transition:all .35s;
+}
+.rev-card::after{
+  content:'"';position:absolute;top:-20px;right:16px;
+  font-family:'Bebas Neue',cursive;font-size:9rem;
+  color:rgba(232,0,45,0.05);line-height:1;pointer-events:none;
+}
+.rev-card:hover{border-color:rgba(232,0,45,0.2);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,0.5);}
+.stars{font-size:14px;letter-spacing:3px;color:var(--gd);margin-bottom:1rem;display:block;}
+.rev-body{font-size:14px;color:var(--tx);line-height:1.75;font-weight:600;font-style:italic;margin-bottom:1.25rem;opacity:.85;}
+.rev-author{display:flex;align-items:center;gap:12px;}
+.rev-av{width:40px;height:40px;border-radius:8px;background:var(--cr4);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:1px solid rgba(232,0,45,0.2);}
+.rev-name{font-size:13px;font-weight:800;color:var(--tx);}
+.rev-meta{font-size:11.5px;color:var(--tx3);font-weight:700;margin-top:1px;}
+
+/* FAQ */
+.faq-wrap{max-width:720px;margin:4rem auto 0;}
+.faq-item{border-bottom:1px solid var(--borderl);}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.35rem 0;cursor:pointer;
+  font-size:15px;font-weight:700;color:var(--tx);
+  transition:color .2s;gap:1rem;user-select:none;
+}
+.faq-q:hover{color:var(--cr3);}
+.faq-btn{
+  width:30px;height:30px;border-radius:5px;flex-shrink:0;
+  border:1px solid rgba(232,0,45,0.25);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--cr);font-size:20px;line-height:1;
+  transition:all .35s;
+}
+.faq-item.open .faq-btn{background:var(--cr);color:#fff;border-color:var(--cr);transform:rotate(45deg);}
+.faq-ans{font-size:14px;color:var(--tx2);line-height:1.75;font-weight:600;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+.faq-item.open .faq-ans{max-height:200px;padding-bottom:1.35rem;}
+
+/* CTA FINAL */
+.final-cta{
+  padding:8rem 2rem;text-align:center;
+  position:relative;z-index:2;overflow:hidden;
+  background:var(--bg2);
+  border-top:1px solid var(--borderl);border-bottom:1px solid var(--borderl);
+}
+.cta-grid-lines{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(232,0,45,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(232,0,45,0.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:radial-gradient(ellipse 70% 80% at 50% 50%,black 20%,transparent 100%);
+}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(232,0,45,0.12) 0%,transparent 70%);animation:breathe 4s ease-in-out infinite;pointer-events:none;}
+.final-cta h2{font-family:'Bebas Neue',cursive;font-size:clamp(3rem,6vw,5.5rem);letter-spacing:.05em;line-height:1;margin-bottom:1.25rem;position:relative;}
+.final-cta h2 .hl{
+  background:linear-gradient(90deg,var(--cr),var(--cr2),var(--gd),var(--cr2),var(--cr));
+  background-size:300% 100%;animation:gradMove 4s linear infinite;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.final-cta p{font-size:17px;color:var(--tx2);font-weight:600;max-width:460px;margin:0 auto 2.75rem;line-height:1.7;position:relative;}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--borderl);padding:4rem 2rem 2rem;position:relative;z-index:2;}
+.foot-grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:3rem;}
+.foot-brand p{font-size:13px;color:var(--tx3);line-height:1.75;font-weight:600;max-width:240px;margin-top:.9rem;}
+.foot-col h5{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--tx3);margin-bottom:1.1rem;}
+.foot-col ul{list-style:none;}
+.foot-col ul li{margin-bottom:9px;}
+.foot-col ul li a{font-size:13px;font-weight:600;color:var(--tx3);text-decoration:none;transition:all .2s;display:inline-block;}
+.foot-col ul li a:hover{color:var(--tx);transform:translateX(3px);}
+.foot-bot{max-width:1140px;margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid var(--borderl);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:11.5px;font-weight:600;color:var(--tx3);}
+.foot-bot a{color:var(--cr3);text-decoration:none;}
+.foot-domain{font-family:'Orbitron',monospace;font-size:12px;letter-spacing:.08em;}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:9999;
+  background:var(--card2);
+  border:1px solid rgba(232,0,45,0.35);border-radius:10px;
+  padding:1.2rem 1.6rem;
+  transform:translateY(140px) scale(.9);opacity:0;
+  transition:all .45s cubic-bezier(.34,1.56,.64,1);
+  max-width:300px;
+  box-shadow:0 12px 50px rgba(0,0,0,0.7),0 0 25px rgba(232,0,45,0.12);
+}
+.toast.show{transform:translateY(0) scale(1);opacity:1;}
+.t-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.t-dot{width:8px;height:8px;background:var(--cr);border-radius:50%;animation:pulse 1s infinite;}
+.t-label{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--cr3);text-transform:uppercase;}
+.t-body{font-family:'Bebas Neue',cursive;font-size:1.5rem;letter-spacing:.05em;color:var(--tx);margin-bottom:3px;}
+.t-foot{font-size:11.5px;color:var(--tx3);font-weight:600;}
+
+/* REVEAL */
+.r0,.r1,.r2,.r3{opacity:1;transform:none;}
+.js-anim .r0{opacity:0;transform:translateY(30px);transition:opacity .65s ease,transform .65s ease;}
+.js-anim .r0.in{opacity:1;transform:translateY(0);}
+.js-anim .r1{opacity:0;transform:translateY(30px);transition:opacity .65s .12s ease,transform .65s .12s ease;}
+.js-anim .r1.in{opacity:1;transform:translateY(0);}
+.js-anim .r2{opacity:0;transform:translateY(30px);transition:opacity .65s .24s ease,transform .65s .24s ease;}
+.js-anim .r2.in{opacity:1;transform:translateY(0);}
+.js-anim .r3{opacity:0;transform:translateY(30px);transition:opacity .65s .36s ease,transform .65s .36s ease;}
+.js-anim .r3.in{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+}
+@media(max-width:600px){
+  .stats{grid-template-columns:repeat(2,1fr);}
+  nav{padding:.9rem 1.25rem;}
+}
+
+/* WA FLOAT */
+.wa-float{
+  position:fixed;bottom:2rem;left:2rem;z-index:9999;
+  display:flex;align-items:center;gap:10px;
+  background:#25D366;color:#fff;
+  padding:11px 20px 11px 16px;border-radius:50px;
+  text-decoration:none;font-size:13px;font-weight:800;
+  box-shadow:0 6px 24px rgba(37,211,102,0.4);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  border:1px solid rgba(255,255,255,0.15);
+  animation:waPulse 2.5s ease-in-out infinite;
+}
+.wa-float:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 14px 40px rgba(37,211,102,0.55);animation:none;}
+.wa-label{letter-spacing:.01em;font-family:'Nunito',sans-serif;}
+@keyframes waPulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.4);}50%{box-shadow:0 6px 36px rgba(37,211,102,0.7),0 0 0 8px rgba(37,211,102,0.08);}}
+
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E8002D"/>
+            <stop offset="100%" stop-color="#600010"/>
+          </linearGradient>
+        </defs>
+        <rect width="42" height="42" rx="8" fill="url(#lg)"/>
+        <rect x="6" y="6" width="30" height="30" rx="5" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <!-- vault door lines -->
+        <circle cx="21" cy="21" r="10" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+        <circle cx="21" cy="21" r="5" fill="rgba(255,255,255,0.1)"/>
+        <line x1="21" y1="11" x2="21" y2="9" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="21" y1="33" x2="21" y2="31" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="11" y1="21" x2="9" y2="21" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="33" y1="21" x2="31" y2="21" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="top">CrimsonVault</span>
+      <span class="bot">Robux Premium Store</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#pacotes">Pacotes</a></li>
+    <li><a href="#como-funciona">Como Funciona</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#pacotes" class="nav-cta">Comprar Robux</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-radial"></div>
+  <div class="orbit orbit1"></div>
+  <div class="orbit orbit2"></div>
+  <div class="orbit orbit3"></div>
+
+  <div style="position:relative;z-index:2">
+    <!-- Vault + Robux icon -->
+    <div class="vault-icon">
+      <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="vg" cx="40%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#3a0510"/>
+            <stop offset="60%" stop-color="#1a0208"/>
+            <stop offset="100%" stop-color="#08010305"/>
+          </radialGradient>
+          <filter id="vf"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="vf2"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <!-- Outer ring -->
+        <circle cx="80" cy="80" r="76" fill="url(#vg)" stroke="#E8002D" stroke-width="2" filter="url(#vf)"/>
+        <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(232,0,45,0.2)" stroke-width="1"/>
+        <circle cx="80" cy="80" r="56" fill="none" stroke="rgba(232,0,45,0.1)" stroke-width="1"/>
+        <!-- Vault spokes -->
+        <line x1="80" y1="24" x2="80" y2="14" stroke="rgba(232,0,45,0.5)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="80" y1="146" x2="80" y2="136" stroke="rgba(232,0,45,0.5)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="14" y1="80" x2="24" y2="80" stroke="rgba(232,0,45,0.5)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="136" y1="80" x2="146" y2="80" stroke="rgba(232,0,45,0.5)" stroke-width="2" stroke-linecap="round"/>
+        <!-- R$ text -->
+        <text x="80" y="106" text-anchor="middle" font-family="Bebas Neue,cursive" font-size="68" fill="#E8002D" filter="url(#vf2)">R$</text>
+        <!-- Shine -->
+        <ellipse cx="52" cy="46" rx="16" ry="7" fill="white" opacity="0.08" transform="rotate(-30 52 46)"/>
+      </svg>
+    </div>
+
+    <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      <span class="eyebrow-text">Entrega imediata · Loja verificada · +50 mil pedidos</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="line1">Bem-vindo ao</span>
+      <span class="line2">CrimsonVault</span>
+      <span class="line3">Robux Premium Store</span>
+    </h1>
+
+    <p class="hero-sub">Os melhores preços de Robux do Brasil. Pix, cartão e boleto. Ativação em minutos, sem complicação.</p>
+
+    <div class="hero-btns">
+      <a href="#pacotes" class="btn-main">
+        Ver Pacotes
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#como-funciona" class="btn-line">Como Funciona</a>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">CrimsonVault<span class="sep">///</span>Robux Premium</span>
+    <span class="ticker-item">Entrega em 5 Minutos<span class="sep">///</span>Pix Aprovado</span>
+    <span class="ticker-item">Sem Risco de Ban<span class="sep">///</span>100% Seguro</span>
+    <span class="ticker-item">+50.000 Pedidos<span class="sep">///</span>Suporte 24h</span>
+    <span class="ticker-item">Garantia de 7 Dias<span class="sep">///</span>Reembolso Total</span>
+    <span class="ticker-item">CrimsonVault<span class="sep">///</span>Robux Premium</span>
+    <span class="ticker-item">Entrega em 5 Minutos<span class="sep">///</span>Pix Aprovado</span>
+    <span class="ticker-item">Sem Risco de Ban<span class="sep">///</span>100% Seguro</span>
+    <span class="ticker-item">+50.000 Pedidos<span class="sep">///</span>Suporte 24h</span>
+    <span class="ticker-item">Garantia de 7 Dias<span class="sep">///</span>Reembolso Total</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-cell"><span class="stat-n red" data-target="50000">0</span><span class="stat-l">Pedidos entregues</span></div>
+  <div class="stat-cell"><span class="stat-n">4.9★</span><span class="stat-l">Avaliação média</span></div>
+  <div class="stat-cell"><span class="stat-n">&lt;5min</span><span class="stat-l">Tempo de entrega</span></div>
+  <div class="stat-cell"><span class="stat-n">100%</span><span class="stat-l">Satisfação garantida</span></div>
+</div>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="tpill"><span class="tpill-dot"></span>Pix aprovado na hora</div>
+  <div class="tpill"><span class="tpill-dot"></span>Cartão até 12x</div>
+  <div class="tpill"><span class="tpill-dot"></span>Suporte 24h WhatsApp</div>
+  <div class="tpill"><span class="tpill-dot"></span>Sem risco de ban</div>
+  <div class="tpill"><span class="tpill-dot"></span>Garantia 7 dias</div>
+  <div class="tpill"><span class="tpill-dot"></span>Loja verificada</div>
+</div>
+
+<!-- PACOTES -->
+<section id="pacotes" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="r0">
+      <span class="sec-eyebrow">pacotes de robux</span>
+      <h2 class="sec-title">Escolha sua quantidade</h2>
+      <p class="sec-sub">Quanto mais você compra, mais você economiza. Todos os pacotes com entrega garantida.</p>
+    </div>
+
+    <div class="pkg-grid">
+
+      <!-- 100 -->
+      <div class="pkg-card r0">
+        <div class="accent-line"></div>
+        <div class="pkg-label l-red">Pacote Básico</div>
+        <div class="coin-ring">
+          <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="36" cy="36" r="33" fill="#150508" stroke="#E8002D" stroke-width="1.5"/>
+            <text x="36" y="49" text-anchor="middle" font-family="Bebas Neue,cursive" font-size="30" fill="#E8002D">R$</text>
+          </svg>
+        </div>
+        <div class="pkg-amount"><span>100</span><span class="unit">Robux</span></div>
+        <hr class="pkg-divider">
+        <div class="price-area">
+          <div class="price-from">A partir de</div>
+          <div class="price-main"><span class="pcu">R$&nbsp;</span>5,90</div>
+        </div>
+        <ul class="pkg-perks">
+          <li><span class="perk-check">✓</span>Entrega em até 5 minutos</li>
+          <li><span class="perk-check">✓</span>Pix ou cartão</li>
+          <li><span class="perk-check">✓</span>Ideal para itens básicos</li>
+        </ul>
+        <button class="pbtn ghost" onclick="buy('100 Robux','R$5,90')">Comprar Agora</button>
+      </div>
+
+      <!-- 500 -->
+      <div class="pkg-card featured r1">
+        <div class="accent-line"></div>
+        <div class="pkg-label l-hot">⚡ Mais Vendido</div>
+        <div class="coin-ring">
+          <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="36" cy="36" r="33" fill="#150508" stroke="#E8002D" stroke-width="2"/>
+            <circle cx="36" cy="36" r="27" fill="none" stroke="rgba(232,0,45,0.2)" stroke-width="1"/>
+            <text x="36" y="49" text-anchor="middle" font-family="Bebas Neue,cursive" font-size="30" fill="#E8002D">R$</text>
+          </svg>
+        </div>
+        <div class="pkg-amount"><span>500</span><span class="unit">Robux</span></div>
+        <hr class="pkg-divider">
+        <div class="price-area">
+          <div class="price-from">A partir de</div>
+          <div class="price-main"><span class="pcu">R$&nbsp;</span>24,90</div>
+          <div class="price-save">🎉 Economia de R$4,60</div>
+        </div>
+        <ul class="pkg-perks">
+          <li><span class="perk-check">✓</span>Entrega em até 5 minutos</li>
+          <li><span class="perk-check">✓</span>Pix · Cartão · Boleto</li>
+          <li><span class="perk-check">✓</span>Ótimo para gamepasses</li>
+          <li><span class="perk-check">✓</span>Suporte prioritário</li>
+        </ul>
+        <button class="pbtn red" onclick="buy('500 Robux','R$24,90')">Comprar Agora</button>
+      </div>
+
+      <!-- 1000 -->
+      <div class="pkg-card r2">
+        <div class="accent-line"></div>
+        <div class="pkg-label l-red">Pacote Avançado</div>
+        <div class="coin-ring">
+          <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="36" cy="36" r="33" fill="#150508" stroke="#E8002D" stroke-width="1.5"/>
+            <text x="36" y="49" text-anchor="middle" font-family="Bebas Neue,cursive" font-size="30" fill="#E8002D">R$</text>
+          </svg>
+        </div>
+        <div class="pkg-amount"><span>1.000</span><span class="unit">Robux</span></div>
+        <hr class="pkg-divider">
+        <div class="price-area">
+          <div class="price-from">A partir de</div>
+          <div class="price-main"><span class="pcu">R$&nbsp;</span>44,90</div>
+          <div class="price-save">🎉 Economia de R$14,10</div>
+        </div>
+        <ul class="pkg-perks">
+          <li><span class="perk-check">✓</span>Entrega em até 5 minutos</li>
+          <li><span class="perk-check">✓</span>Pix · Cartão · Boleto</li>
+          <li><span class="perk-check">✓</span>Perfeito para UGC e roupas</li>
+          <li><span class="perk-check">✓</span>Suporte prioritário</li>
+        </ul>
+        <button class="pbtn ghost" onclick="buy('1.000 Robux','R$44,90')">Comprar Agora</button>
+      </div>
+
+      <!-- 2000 -->
+      <div class="pkg-card golden r3">
+        <div class="accent-line"></div>
+        <div class="pkg-label l-best">👑 Melhor Valor</div>
+        <div class="coin-ring">
+          <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="36" cy="36" r="33" fill="#15120a" stroke="#FFD700" stroke-width="2"/>
+            <circle cx="36" cy="36" r="27" fill="none" stroke="rgba(255,215,0,0.2)" stroke-width="1"/>
+            <text x="36" y="49" text-anchor="middle" font-family="Bebas Neue,cursive" font-size="30" fill="#FFD700">R$</text>
+          </svg>
+        </div>
+        <div class="pkg-amount gold-num"><span>2.000</span><span class="unit" style="color:var(--gd)">Robux</span></div>
+        <hr class="pkg-divider">
+        <div class="price-area">
+          <div class="price-from">A partir de</div>
+          <div class="price-main price-gold"><span class="pcu" style="opacity:.5">R$&nbsp;</span>79,90</div>
+          <div class="price-save">🎉 Economia de R$39,10</div>
+        </div>
+        <ul class="pkg-perks">
+          <li><span class="perk-check gk">✓</span>Entrega em até 5 minutos</li>
+          <li><span class="perk-check gk">✓</span>Pix · Cartão · Boleto</li>
+          <li><span class="perk-check gk">✓</span>Máximo custo-benefício</li>
+          <li><span class="perk-check gk">✓</span>Suporte VIP 24h</li>
+          <li><span class="perk-check gk">✓</span>Bônus exclusivos</li>
+        </ul>
+        <button class="pbtn gold" onclick="buy('2.000 Robux','R$79,90')">Comprar Agora</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="r0">
+      <span class="sec-eyebrow">processo de compra</span>
+      <h2 class="sec-title">Como Funciona?</h2>
+      <p class="sec-sub">Simples, rápido e 100% seguro. Você tem seus Robux em minutos.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card r0"><div class="how-num">01</div><span class="how-ico">🛒</span><h3>Escolha o Pacote</h3><p>Selecione a quantidade de Robux que deseja e clique em Comprar Agora.</p></div>
+      <div class="how-card r1"><div class="how-num">02</div><span class="how-ico">💳</span><h3>Pague com Segurança</h3><p>Pix, cartão ou boleto. Todos os pagamentos criptografados e protegidos.</p></div>
+      <div class="how-card r2"><div class="how-num">03</div><span class="how-ico">📲</span><h3>Receba no WhatsApp</h3><p>Após confirmação, enviamos os dados em menos de 5 minutos automaticamente.</p></div>
+      <div class="how-card r3"><div class="how-num">04</div><span class="how-ico">🎮</span><h3>Jogue no Roblox</h3><p>Acesse sua conta e use seus Robux imediatamente. Simples assim!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section style="background:var(--bg2);padding:5rem 2rem">
+  <div class="wrap">
+    <div class="feat-grid">
+      <div class="feat-card r0"><span class="feat-ico">⚡</span><h4>Entrega em 5 Minutos</h4><p>Sistema automático operando 24h por dia, 7 dias por semana.</p></div>
+      <div class="feat-card r1"><span class="feat-ico">🔒</span><h4>Sem Risco de Ban</h4><p>Métodos 100% aprovados. Nenhum cliente teve problema na conta.</p></div>
+      <div class="feat-card r2"><span class="feat-ico">💬</span><h4>Suporte Humano 24h</h4><p>Time real disponível no WhatsApp. Sem bots, sem fila de espera.</p></div>
+      <div class="feat-card r3"><span class="feat-ico">🛡️</span><h4>Garantia de 7 Dias</h4><p>Não ficou satisfeito? Devolvemos 100% do valor, sem perguntas.</p></div>
+      <div class="feat-card r0"><span class="feat-ico">📱</span><h4>Multi-plataforma</h4><p>PC, Xbox, PlayStation, celular. Uma compra, todos os dispositivos.</p></div>
+      <div class="feat-card r1"><span class="feat-ico">🎁</span><h4>Presente para Amigos</h4><p>Compre para outra pessoa. Informe o usuário e entregamos direto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="r0">
+      <span class="sec-eyebrow">depoimentos</span>
+      <h2 class="sec-title">O que dizem os clientes</h2>
+      <p class="sec-sub">Mais de 50 mil jogadores confiam na CrimsonVault.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card r0">
+        <span class="stars">★★★★★</span>
+        <p class="rev-body">"Comprei 500 Robux via Pix e recebi em menos de 3 minutos. Nunca vi nada tão rápido. Já voltei mais 5 vezes!"</p>
+        <div class="rev-author"><div class="rev-av">🎮</div><div><div class="rev-name">GabrielXRBX</div><div class="rev-meta">500 Robux · há 2 dias</div></div></div>
+      </div>
+      <div class="rev-card r1">
+        <span class="stars">★★★★★</span>
+        <p class="rev-body">"Melhor loja que já usei. Preço honesto, entrega rápida e suporte que realmente responde. Indico pra todo mundo!"</p>
+        <div class="rev-author"><div class="rev-av">👾</div><div><div class="rev-name">AnaGamer_BR</div><div class="rev-meta">1.000 Robux · há 1 semana</div></div></div>
+      </div>
+      <div class="rev-card r2">
+        <span class="stars">★★★★★</span>
+        <p class="rev-body">"Comprei o pacote de 2.000 e foi perfeito. O suporte me ajudou em 5 minutos com uma dúvida. CrimsonVault é top!"</p>
+        <div class="rev-author"><div class="rev-av">🏆</div><div><div class="rev-name">PedroPlaysRBX</div><div class="rev-meta">2.000 Robux · há 3 dias</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="r0" style="max-width:720px">
+      <span class="sec-eyebrow">perguntas frequentes</span>
+      <h2 class="sec-title">Dúvidas Comuns</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item r0"><div class="faq-q" onclick="faq(this)">Como recebo os Robux após a compra?<span class="faq-btn">+</span></div><div class="faq-ans">Após confirmação do pagamento, você recebe os dados por WhatsApp e e-mail em até 5 minutos, de forma automática, 24h por dia.</div></div>
+      <div class="faq-item r0"><div class="faq-q" onclick="faq(this)">Minha conta Roblox corre risco de ban?<span class="faq-btn">+</span></div><div class="faq-ans">Não! Utilizamos métodos 100% seguros e aprovados. Nenhum dos nossos clientes jamais teve problemas com a conta Roblox após comprar conosco.</div></div>
+      <div class="faq-item r0"><div class="faq-q" onclick="faq(this)">Quais formas de pagamento são aceitas?<span class="faq-btn">+</span></div><div class="faq-ans">Aceitamos Pix (aprovação imediata), cartão de crédito em até 12x sem juros e boleto bancário. Tudo com segurança total.</div></div>
+      <div class="faq-item r0"><div class="faq-q" onclick="faq(this)">E se eu tiver um problema após a compra?<span class="faq-btn">+</span></div><div class="faq-ans">Temos suporte humano 24h no WhatsApp. Qualquer problema será resolvido em até 1 hora. Se não ficar satisfeito, devolvemos 100% em até 7 dias.</div></div>
+      <div class="faq-item r0"><div class="faq-q" onclick="faq(this)">Posso comprar para presentear outra pessoa?<span class="faq-btn">+</span></div><div class="faq-ans">Sim! Basta informar o usuário Roblox da pessoa no momento da compra. Entregamos direto e você pode pedir uma mensagem personalizada.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="final-cta">
+  <div class="cta-grid-lines"></div>
+  <div class="cta-glow"></div>
+  <h2 class="r0">Entre no <span class="hl">Vault</span><br>e jogue mais</h2>
+  <p class="r0">Entrega em minutos, preço justo, suporte real. Mais de 50 mil jogadores já confiam na CrimsonVault.</p>
+  <a href="#pacotes" class="btn-main r0">
+    Escolher meu pacote
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="#" class="logo" style="text-decoration:none">
+        <div class="logo-mark" style="width:38px;height:38px">
+          <svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E8002D"/><stop offset="100%" stop-color="#600010"/></linearGradient></defs>
+            <rect width="42" height="42" rx="8" fill="url(#lg2)"/>
+            <circle cx="21" cy="21" r="10" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+            <circle cx="21" cy="21" r="5" fill="rgba(255,255,255,0.1)"/>
+            <line x1="21" y1="11" x2="21" y2="9" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="21" y1="33" x2="21" y2="31" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="11" y1="21" x2="9" y2="21" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="33" y1="21" x2="31" y2="21" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="logo-text"><span class="top">CrimsonVault</span><span class="bot">Robux Premium Store</span></div>
+      </a>
+      <p>A loja de Robux mais confiável do Brasil. Entrega rápida, preço justo e suporte humano de verdade.</p>
+      <a href="https://wa.me/5586988246100" target="_blank" style="display:inline-flex;align-items:center;gap:8px;margin-top:1rem;background:#25D366;color:#fff;padding:8px 16px;border-radius:50px;font-size:12px;font-weight:800;text-decoration:none;letter-spacing:.02em;">📱 (86) 98824-6100</a>
+    </div>
+    <div class="foot-col"><h5>Pacotes</h5><ul><li><a href="#">100 Robux</a></li><li><a href="#">500 Robux</a></li><li><a href="#">1.000 Robux</a></li><li><a href="#">2.000 Robux</a></li></ul></div>
+    <div class="foot-col"><h5>Suporte</h5><ul><li><a href="https://wa.me/5586988246100" target="_blank">WhatsApp</a></li><li><a href="#">E-mail</a></li><li><a href="#faq">FAQ</a></li><li><a href="#">Rastrear pedido</a></li></ul></div>
+    <div class="foot-col"><h5>Legal</h5><ul><li><a href="#">Termos de Uso</a></li><li><a href="#">Privacidade</a></li><li><a href="#">Reembolsos</a></li><li><a href="#">LGPD</a></li></ul></div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2025 CrimsonVault. Não afiliado à Roblox Corporation.</span>
+    <span class="foot-domain"><a href="#">www.crimsonvault.com.br</a></span>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/5586988246100?text=Ol%C3%A1!%20Quero%20comprar%20Robux%20na%20CrimsonVault." target="_blank" class="wa-float" title="Falar no WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="wa-label">Suporte: (86) 98824-6100</span>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="t-head"><span class="t-dot"></span><span class="t-label">Adicionado ao carrinho</span></div>
+  <div class="t-body" id="t-body"></div>
+  <div class="t-foot">Redirecionando para o pagamento...</div>
+</div>
+
+<script>
+/* ── CANVAS BG ── */
+(function(){
+  const c=document.getElementById('bg'),ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  const rand=(a,b)=>Math.random()*(b-a)+a;
+  for(let i=0;i<80;i++)pts.push({x:rand(0,W),y:rand(0,H),vx:rand(-.25,.25),vy:rand(-.4,-.05),r:rand(.8,2.2),o:rand(.04,.25),color:Math.random()>.6?'255,215,0':'232,0,45'});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${p.color},${p.o})`;ctx.fill();
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.y<-5){p.y=H+5;p.x=rand(0,W);}
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* NAV scroll */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('solid',scrollY>40));
+
+/* REVEAL */
+/* Enable animations only when JS is ready */
+document.body.classList.add('js-anim');
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});
+},{threshold:0.05,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.r0,.r1,.r2,.r3').forEach(el=>obs.observe(el));
+/* Fallback: show all after 1.5s in case observer fails */
+setTimeout(()=>document.querySelectorAll('.r0,.r1,.r2,.r3').forEach(el=>el.classList.add('in')),1500);
+
+/* FAQ */
+function faq(el){
+  const item=el.parentElement,open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+
+/* BUY */
+const WA='5586988246100';
+function buy(pkg,price){
+  const t=document.getElementById('toast');
+  document.getElementById('t-body').textContent=pkg+' · '+price;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);
+  const msg=encodeURIComponent(`Olá! Quero comprar o pacote de *${pkg}* por *${price}* na CrimsonVault. Como prossigo?`);
+  setTimeout(()=>window.open(`https://wa.me/${WA}?text=${msg}`,'_blank'),600);
+}
+
+/* COUNTER */
+function countUp(el,target){
+  const dur=2000,start=performance.now();
+  const step=now=>{
+    const p=Math.min((now-start)/dur,1);
+    const ease=1-Math.pow(1-p,4);
+    const v=Math.floor(ease*target);
+    el.textContent=v>=1000?(v/1000).toFixed(0)+'K+':v+'%';
+    if(p<1)requestAnimationFrame(step);
+    else el.textContent=target>=1000?(target/1000).toFixed(0)+'K+':target;
+  };
+  requestAnimationFrame(step);
+}
+const cObs=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting&&e.target.dataset.target){
+    countUp(e.target,+e.target.dataset.target);cObs.unobserve(e.target);
+  }
+}),{threshold:.5});
+document.querySelectorAll('[data-target]').forEach(el=>cObs.observe(el));
+</script>
+</body>
+</html>
